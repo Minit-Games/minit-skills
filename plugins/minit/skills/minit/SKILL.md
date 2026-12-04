@@ -51,10 +51,10 @@ Workflow rules:
   Scheduled and published Posts keep the old build.
 - A Post created without `revision` uses the last published revision, not `currentRevisionId`; always pass the target revision.
 - Publishing requires the `user` role; a `guest` account gets a 403.
-- Re-uploads ignore `meta.json` `title` and `resultSorting`. A re-upload that creates a new draft
-  revision (the latest revision is locked or has non-draft Posts) applies the other fields `meta.json`
-  declares; one that replaces the unlocked draft ignores them. `config` and `schemaVersion` apply
-  on every upload. An omitted field keeps its current value.
+- Re-uploads ignore `meta.json` `title`, which is founding-only. A re-upload that creates a new
+  draft revision (the latest revision is locked or has non-draft Posts) applies the other declared
+  fields, including `resultSorting`; one that replaces the unlocked draft ignores them. `config`
+  and `schemaVersion` apply on every upload. An omitted field keeps its current value.
 - Change Game metadata after the first upload with `minit_update_game`.
 
 ## 3. Core platform rules
